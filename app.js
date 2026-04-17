@@ -1,142 +1,53 @@
-// Stretch Tracker - Application Logic
-
 document.addEventListener('DOMContentLoaded', () => {
-    // DOM elements
-    const timerDisplay = document.getElementById('timer');
-    const startBtn = document.getElementById('start-btn');
-    const stopBtn = document.getElementById('stop-btn');
-    const resetBtn = document.getElementById('reset-btn');
-    const thresholdInput = document.getElementById('alert-threshold');
-    const saveThresholdBtn = document.getElementById('save-threshold');
-    const stretchAlert = document.getElementById('stretch-alert');
-    const acknowledgeBtn = stretchAlert.querySelector('.toast-button');
+    const stretchGoalInput = document.getElementById('stretch-goal-input');
+    const stretchGoalDisplay = document.getElementById('stretch-goal-display');
+    const progressBar = document.getElementById('progress-bar');
+    const progressCount = document.getElementById('progress-count');
+    const alertButton = document.getElementById('alert-button');
 
-    // Timer state
-    let timerInterval = null;
-    let remainingTime = 45 * 60; // Default 45 minutes in seconds
-    let originalThreshold = 45 * 60;
-    let isRunning = false;
+    // Initialize variables
+    let stretchGoal = localStorage.getItem('stretchGoal') || 8;
+    let stretchCount = parseInt(localStorage.getItem('stretchCount')) || 0;
 
-    // Initialize
-    updateTimerDisplay();
-    loadThreshold();
+    // Set initial display values
+    stretchGoalDisplay.textContent = `Stretch Goal: ${stretchGoal}`;
+    progressCount.textContent = `Progress: ${stretchCount}/${stretchGoal}`;
 
-    // Event listeners
-    startBtn.addEventListener('click', startTimer);
-    stopBtn.addEventListener('click', stopTimer);
-    resetBtn.addEventListener('click', resetTimer);
-    saveThresholdBtn.addEventListener('click', saveThreshold);
-    acknowledgeBtn.addEventListener('click', closeAlert);
+    // Update progress bar
+    progressBar.style.width = `${(stretchCount / stretchGoal) * 100}%`;
 
-    // Functions
-
-    function updateTimerDisplay() {
-        const minutes = Math.floor(remainingTime / 60);
-        const seconds = remainingTime % 60;
-        timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    // Function to save stretch goal and count to localStorage
+    function saveSettings() {
+        localStorage.setItem('stretchGoal', stretchGoal);
+        localStorage.setItem('stretchCount', stretchCount);
     }
 
-    function startTimer() {
-        if (isRunning) return;
+    // Event listener for stretch goal input change
+    stretchGoalInput.addEventListener('change', (e) => {
+        stretchGoal = parseInt(e.target.value) || 8;
+        stretchGoalDisplay.textContent = `Stretch Goal: ${stretchGoal}`;
+        saveSettings();
+    });
 
-        if (remainingTime <= 0) {
-            remainingTime = parseFloat(thresholdInput.value) * 60;
-        }
-
-        isRunning = true;
-        startBtn.disabled = true;
-        stopBtn.disabled = false;
-        thresholdInput.disabled = true;
-
-        timerInterval = setInterval(() => {
-            if (remainingTime > 0) {
-                remainingTime--;
-                updateTimerDisplay();
-            } else {
-                triggerAlert();
-                stopTimer();
-            }
-        }, 1000);
-    }
-
-    function stopTimer() {
-        if (!isRunning) return;
-        clearInterval(timerInterval);
-        isRunning = false;
-        startBtn.disabled = false;
-        stopBtn.disabled = true;
-        thresholdInput.disabled = false;
-
-        // Save current state for resuming
-        localStorage.setItem('stretch-tracker-remaining', remainingTime);
-        localStorage.setItem('stretch-tracker-threshold', parseFloat(thresholdInput.value));
-    }
-
-    function resetTimer() {
-        clearInterval(timerInterval);
-        isRunning = false;
-        remainingTime = parseFloat(thresholdInput.value) * 60;
-        updateTimerDisplay();
-        startBtn.disabled = false;
-        stopBtn.disabled = true;
-        closeAlert();
-        timerDisplay.classList.remove('vibrating');
-    }
-
-    function triggerAlert() {
-        // Trigger vibration API if available
-        if (navigator.vibrate) {
-            navigator.vibrate([500, 250, 500, 250, 1000]);
-        }
-
-        // Add vibration effect to timer
-        timerDisplay.classList.add('vibrating');
-
-        // Show toast notification
-        stretchAlert.classList.add('show');
-
-        // Auto close after 3 seconds
-        setTimeout(() => {
-            stretchAlert.classList.remove('show');
-        }, 3000);
-
-        // Save alert timestamp
-        localStorage.setItem('last-stretch-alert', new Date().toISOString());
-    }
-
-    function closeAlert() {
-        stretchAlert.classList.remove('show');
-        timerDisplay.classList.remove('vibrating');
-    }
-
-    function saveThreshold() {
-        const thresholdValue = parseFloat(thresholdInput.value);
-        if (thresholdValue <= 0 || thresholdValue > 300) {
-            alert('Please enter a valid threshold between 1 and 300 minutes');
-            return;
-        }
-
-        originalThreshold = thresholdValue * 60;
-        remainingTime = originalThreshold;
-
-        localStorage.setItem('stretch-tracker-threshold', thresholdValue);
-        localStorage.removeItem('stretch-tracker-remaining');
-
-        updateTimerDisplay();
-        alert(`Threshold set to ${thresholdValue} minutes`);
-    }
-
-    function loadThreshold() {
-        const savedThreshold = localStorage.getItem('stretch-tracker-threshold');
-        if (savedThreshold) {
-            thresholdInput.value = savedThreshold;
-        }
-
-        const savedRemaining = localStorage.getItem('stretch-tracker-remaining');
-        if (savedRemaining) {
-            remainingTime = parseInt(savedRemaining, 10);
+    // Function to show stretch alert and increment count
+    function showStretchAlert() {
+        if (stretchCount < stretchGoal) {
+            stretchCount++;
+            progressCount.textContent = `Progress: ${stretchCount}/${stretchGoal}`;
+            progressBar.style.width = `${(stretchCount / stretchGoal) * 100}%`;
+            saveSettings();
+            alert('Time for a stretch break!');
         } else {
-            remainingTime = parseFloat(thresholdInput.value) * 60;
+            alert('Your daily stretch goal has been achieved!');
         }
+    }
+
+    // Event listener for alert button
+    alertButton.addEventListener('click', showStretchAlert);
+
+    // Check if it's time to show the stretch alert based on the current hour
+    const currentHour = new Date().getHours();
+    if (currentHour % 2 === 0) { // Show alert every other hour
+        setTimeout(showStretchAlert, Math.random() * 3600000); // Random delay between 0 and 1 hour
     }
 });
