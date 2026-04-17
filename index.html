@@ -1,14 +1,86 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Focus Break Timer & Stretch Challenge</title>
-    <meta name="description" content="A simple sitting counter that reminds you to move and celebrates stretch goals" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stretch Tracker - Sit Timer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Stretch Tracker</h1>
+            <p class="subtitle">Monitor your sitting time and take regular breaks</p>
+        </header>
+        
+        <main>
+            <section class="timer-section">
+                <div class="timer-display">
+                    <span class="time-label">Time Since Last Stretch:</span>
+                    <div class="timer" id="timer">00:00:00</div>
+                </div>
+                
+                <div class="controls">
+                    <button id="startBtn" class="btn primary">Start Timer</button>
+                    <button id="resetBtn" class="btn secondary">Reset</button>
+                    <button id="pauseBtn" class="btn secondary" disabled>Pause</button>
+                </div>
+                
+                <div class="stretch提醒">
+                    <h3>Stretch Reminder</h3>
+                    <p>Recommended interval: <span id="intervalDisplay">30</span> minutes</p>
+                    <div class="progress">
+                        <div id="progressBar" class="progress-bar"></div>
+                    </div>
+                </div>
+                
+                <div class="settings">
+                    <h3>Settings</h3>
+                    <label for="intervalInput">Stretch Interval (minutes):</label>
+                    <div class="interval-controls">
+                        <button id="decreaseInterval" class="btn small">-</button>
+                        <input type="number" id="intervalInput" value="30" min="5" max="120" step="5">
+                        <button id="increaseInterval" class="btn small">+</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="stats-section">
+                <h3>Today's Statistics</h3>
+                <div class="stats-container">
+                    <div class="stat">
+                        <span class="stat-label">Sessions</span>
+                        <span class="stat-value" id="sessionsCount">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Total Sitting Time</span>
+                        <span class="stat-value" id="totalSittingTime">00:00</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Breaks Taken</span>
+                        <span class="stat-value" id="breaksCount">0</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>© 2025 Stretch Tracker | Make healthy breaks a habit</p>
+        </footer>
+    </div>
+    
+    <div id="stretchReminderModal" class="modal">
+        <div class="modal-content">
+            <h2>Stretch Break!</h2>
+            <p>You've been sitting for <span id="modalElapsedTime">30</span> minutes.</p>
+            <p>Take a moment to stand up and stretch!</p>
+            <div class="modal-buttons">
+                <button id="acknowledgeBtn" class="btn primary">I'll Stretch Now</button>
+                <button id="remindLaterBtn" class="btn secondary">Remind Me in 5 Minutes</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
 </html>
