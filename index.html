@@ -3,52 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stretch Tracker</title>
+    <title>Stretch Goal Celebration</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Stretch Tracker</h1>
-            <p>Stay active and avoid prolonged sitting</p>
-        </header>
-
-        <main>
-            <section class="timer-section">
-                <div class="timer-display">
-                    <div id="timer">45:00</div>
-                    <p>Time until stretch alert</p>
-                </div>
-
-                <div class="controls">
-                    <button id="start-btn">Start Timer</button>
-                    <button id="stop-btn" disabled>Stop</button>
-                    <button id="reset-btn">Reset</button>
-                </div>
-            </section>
-
-            <section class="settings-section">
-                <h2>Alert Settings</h2>
-                <div class="setting-item">
-                    <label for="alert-threshold">Alert Threshold (minutes):</label>
-                    <input type="number" id="alert-threshold" min="1" max="300" value="45">
-                    <button id="save-threshold">Save</button>
-                </div>
-            </section>
-        </main>
-
-        <div id="toast-container">
-            <div id="stretch-alert" class="toast">
-                <div class="toast-content">
-                    <span class="toast-icon">🧘</span>
-                    <div class="toast-text">
-                        <h3>Take a Stretch Break!</h3>
-                        <p>You've been sitting for the threshold time. Stand up and stretch.</p>
-                    </div>
-                </div>
-                <button class="toast-button">Acknowledge</button>
-            </div>
-        </div>
+    <div id="stretch-goal-container">
+        <button id="stretch-goal-button">Complete Stretch Goal</button>
+        <p id="stretch-count">Daily Goal: 0 / 5</p>
+        <div id="celebration-effect" role="alert" aria-live="assertive"></div>
     </div>
 
     <script src="app.js"></script>
