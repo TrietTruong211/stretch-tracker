@@ -1,14 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Focus Break Timer & Stretch Challenge</title>
-    <meta name="description" content="A simple sitting counter that reminds you to move and celebrates stretch goals" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sit-Timer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sit-Timer</h1>
+        <div class="timer-display">
+            <span id="timer">00:00</span>
+        </div>
+        <p class="status">Time since last stretch</p>
+    </div>
+    <script src="app.js"></script>
+</body>
 </html>
